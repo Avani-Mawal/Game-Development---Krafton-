@@ -1,0 +1,130 @@
+:root {
+  --ui-bg: rgba(0,0,0,0.45);
+  --ui-text: #ffffff;
+  --accent: #10b981;
+}
+
+/* page background = green */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background-color: #0b9b40; /* green */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-text);
+}
+
+/* UI panel */
+#ui {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background: var(--ui-bg);
+  padding:8px 12px;
+  border-radius:8px;
+  z-index: 200;
+  color: var(--ui-text);
+}
+#status { font-weight:600; }
+#scores { max-width: 260px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:14px; }
+
+/* --- GAME WRAPPER --- */
+#game-wrapper {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  z-index: 100;
+}
+
+/* Background image exactly behind canvas (800x600) */
+#game-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800px;
+  height: 600px;
+  background-image: url('images/background.jpeg'); /* place file at public/images/background.jpeg */
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  z-index: 5;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+/* Canvas on top */
+#game {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800px;
+  height: 600px;
+  border-radius: 8px;
+  z-index: 10;
+  background: transparent;
+  display: block;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* Game Over overlay - hidden by default */
+#gameOverOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 220ms ease, visibility 220ms;
+}
+#gameOverOverlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Center card */
+#gameOverCard {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 14px;
+  padding: 36px 44px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  min-width: 420px;
+  max-width: 90%;
+  color: #fff;
+}
+
+/* Big winner text */
+#winnerText {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.02;
+  margin-bottom: 22px;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* Continue button */
+#continueBtn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#continueBtn:hover { filter: brightness(1.03); }
+
+/* small responsive tweak */
+@media (max-width: 880px) {
+  #game-wrapper, #game-bg, #game { transform: scale(0.9); transform-origin: center; }
+  #winnerText { font-size: 36px; }
+}
